@@ -11,6 +11,40 @@ One Python file. No dependencies. Everything stays on your machine.
 > python tokenpilot.py demo --open
 > ```
 
+## In one minute
+
+**The problem:** a long Claude Code chat gets re-read in full on every message, so a huge chat eats your usage limit fast.
+
+**What this does:** it watches your session size and, when a chat gets too big, tells you once: *"type /handoff, then open a new session and say 'continue'."* You keep your progress and stop paying to re-read old history.
+
+**What it helps with:** staying under your usage limit for longer, so you can do more work on the same plan.
+**What it does not do:** it cannot guarantee you never hit a limit, it does not change Claude's answers, and it does not start new sessions for you. The saving comes from you following the nudge.
+
+### Simple setup (3 steps, once)
+
+```sh
+git clone https://github.com/Power555AA/claude-token-autopilot
+python claude-token-autopilot/tokenpilot.py apply nudge --yes   # the reminder
+python claude-token-autopilot/tokenpilot.py apply auto  --yes   # optional: daily self-check
+```
+
+Then add the two shortcuts (copy the files in `commands/` to `~/.claude/commands/`):
+
+```sh
+mkdir -p ~/.claude/commands && cp claude-token-autopilot/commands/*.md ~/.claude/commands/
+```
+
+Tip: copy `tokenpilot.py` to a permanent folder first and run the commands from there, because the hook remembers the path it was installed from.
+
+### Daily use (you only remember two words)
+
+| When | Type |
+|---|---|
+| You see the token-pilot line | `/handoff` |
+| In the new session | `/continue` |
+
+Undo anything: `python tokenpilot.py rollback nudge`.
+
 ## Why this exists
 
 In a long Claude Code session, every turn re-reads the whole conversation. So what you pay for is roughly **context size x number of turns**. Caching makes each read cheap, but a 500-turn session that grows to 700k tokens still re-reads an enormous amount.

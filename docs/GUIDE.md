@@ -48,7 +48,7 @@ python tokenpilot.py apply nudge --yes
 
 This adds one `Stop` hook to `~/.claude/settings.json` (a backup is saved first). When your context passes the limit (default 300k tokens) you see one line, for example:
 
-> token-pilot: context is ~340k tokens and is re-read every turn. Consider saving a short handoff and starting a fresh session.
+> token-pilot: context is ~340k tokens and is re-read every turn. Time to wrap up: type /handoff, then open a new session and say 'continue'.
 
 Claude does not see this message and nothing is added to its context. It repeats only after another +100k tokens.
 

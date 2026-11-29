@@ -604,7 +604,7 @@ def nudge():
         if ctx and ctx >= c["nudge_tokens"] and ctx - st.get(sid, 0) >= 100000:
             st[sid] = ctx
             notes.append(f"context is ~{ctx//1000}k tokens and is re-read every turn. "
-                         "Consider saving a short handoff and starting a fresh session.")
+                         "Time to wrap up: type /handoff, then open a new session and say 'continue'.")
         if c["auto_daily"] and dt.datetime.now().timestamp() - st.get("_auto", 0) > 86400:
             st["_auto"] = dt.datetime.now().timestamp()
             ensure_state(); jsave(st_path, st)  # stamp first so a crash cannot retrigger it every turn
