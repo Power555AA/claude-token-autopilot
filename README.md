@@ -88,7 +88,7 @@ They are complementary: use ccusage for reporting, this for diagnosing and trimm
 - The numbers behind the tuned nudge limit are a simple heuristic, documented in the code.
 - Subagent log files in subfolders are not scanned.
 - It relies on the current Claude Code transcript format. Unknown fields are ignored, but a format change can break parsing. Please open an issue.
-- Developed and tested on Windows. The CI matrix runs Linux, macOS and Windows on Python 3.9-3.13; paths follow `~/.claude`.
+- Developed on Windows against real logs. CI passes the unit tests on Linux, macOS and Windows with Python 3.9, 3.11 and 3.13; the tests use synthetic logs, so please report anything that differs on your real setup.
 
 ## Contributing
 
